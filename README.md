@@ -4,6 +4,8 @@ A macOS menu bar app, written in Rust, that stops you from quitting apps by acci
 
 When you press ⌘Q, a progress ring appears in the middle of the screen. **The app only quits once the ring fills up** (2 seconds by default). Let go early and nothing happens. If you keep holding, NoQuit quits one app per full ring, always the frontmost one at that moment.
 
+<p align="center"><img src="assets/demo.gif" width="720" alt="A short press of ⌘Q is cancelled; holding it until the ring fills quits Calculator"></p>
+
 ## Features
 
 - Works in every app. Only a plain ⌘Q is intercepted; ⌘⇧Q (log out), ⌃⌘Q (lock screen) and other combinations are left alone
