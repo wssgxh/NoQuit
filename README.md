@@ -16,13 +16,8 @@ When you press ⌘Q, a progress ring appears in the middle of the screen. **The 
 ## Quick Start
 
 1. Download `NoQuit-<version>.zip` from the [latest release](https://github.com/wssgxh/NoQuit/releases/latest), unzip it and move `NoQuit.app` to `/Applications`.
-2. Let macOS open it (NoQuit isn't notarized):
-   ```bash
-   xattr -dr com.apple.quarantine /Applications/NoQuit.app
-   open /Applications/NoQuit.app
-   ```
-3. When asked, turn on NoQuit in **System Settings → Privacy & Security → Accessibility**. A "NoQuit is ready" message appears once access is granted.
-4. Press and hold ⌘Q in any app. The app quits when the ring is full; let go early to cancel.
+2. Open NoQuit. When asked, turn on NoQuit in **System Settings → Privacy & Security → Accessibility**. A "NoQuit is ready" message appears once access is granted.
+3. Press and hold ⌘Q in any app. The app quits when the ring is full; let go early to cancel.
 
 Use the NoQuit icon in the menu bar to change the hold duration, exclude apps or turn on **Launch at Login**.
 
