@@ -15,7 +15,7 @@ When you press ⌘Q, a progress ring appears in the middle of the screen. **The 
 
 ## Quick Start
 
-1. Download [NoQuit-0.2.0.zip](https://github.com/wssgxh/NoQuit/releases/download/v0.2.0/NoQuit-0.2.0.zip), unzip it and move `NoQuit.app` to `/Applications`.
+1. Download `NoQuit-<version>.zip` from the [latest release](https://github.com/wssgxh/NoQuit/releases/latest), unzip it and move `NoQuit.app` to `/Applications`.
 2. Let macOS open it (NoQuit isn't notarized):
    ```bash
    xattr -dr com.apple.quarantine /Applications/NoQuit.app
@@ -30,7 +30,7 @@ Use the NoQuit icon in the menu bar to change the hold duration, exclude apps or
 
 ### Download
 
-1. Download `NoQuit-<version>.zip` from [Releases](https://github.com/wssgxh/NoQuit/releases), unzip it and move `NoQuit.app` to `/Applications`. It runs on macOS 11 or later, on both Apple silicon and Intel Macs.
+1. Download `NoQuit-<version>.zip` from the [latest release](https://github.com/wssgxh/NoQuit/releases/latest), unzip it and move `NoQuit.app` to `/Applications`. It runs on macOS 11 or later, on both Apple silicon and Intel Macs.
 2. NoQuit isn't notarized by Apple, so macOS blocks it the first time. Open it once, then go to **System Settings → Privacy & Security** and click **Open Anyway**. Or run:
    ```bash
    xattr -dr com.apple.quarantine /Applications/NoQuit.app
