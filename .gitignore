@@ -1,0 +1,6 @@
+target/
+.DS_Store
+assets/AppIcon.iconset/
+assets/AppIcon.png
+__pycache__/
+.idea/
