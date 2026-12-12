@@ -15,11 +15,22 @@ When you press ⌘Q, a progress ring appears in the middle of the screen. **The 
 
 ## Install
 
-Requires macOS 11 or later and a Rust toolchain.
+### Download
+
+1. Download `NoQuit-<version>.zip` from [Releases](https://github.com/wssgxh/NoQuit/releases), unzip it and move `NoQuit.app` to `/Applications`. It runs on macOS 11 or later, on both Apple silicon and Intel Macs.
+2. NoQuit isn't notarized by Apple, so macOS blocks it the first time. Open it once, then go to **System Settings → Privacy & Security** and click **Open Anyway**. Or run:
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/NoQuit.app
+   ```
+
+### Build from source
+
+Requires a Rust toolchain with the `aarch64-apple-darwin` and `x86_64-apple-darwin` targets.
 
 ```bash
-./bundle.sh            # builds target/NoQuit.app
+./bundle.sh            # builds target/NoQuit.app (universal)
 ./bundle.sh install    # builds, installs to /Applications and launches it
+./bundle.sh zip        # builds and zips it as target/NoQuit-<version>.zip
 ```
 
 On first launch, enable NoQuit in **System Settings → Privacy & Security → Accessibility**. On recent macOS versions this page is called **Device Control and Data Access**.

@@ -1,15 +1,21 @@
 #!/bin/sh
-# Builds and packages NoQuit.app (menu bar only, no Dock icon).
+# Builds and packages NoQuit.app (menu bar only, no Dock icon) as a universal
+# binary for Apple silicon and Intel Macs.
 #   ./bundle.sh            builds target/NoQuit.app
 #   ./bundle.sh install    builds, installs to /Applications and launches it
+#   ./bundle.sh zip        builds and zips it as target/NoQuit-<version>.zip
 set -e
 cd "$(dirname "$0")"
-cargo build --release
+VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml)
+for arch in aarch64 x86_64; do
+    cargo build --release --target "$arch-apple-darwin"
+done
 
 APP=target/NoQuit.app
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp target/release/noquit "$APP/Contents/MacOS/noquit"
+lipo -create -output "$APP/Contents/MacOS/noquit" \
+    target/aarch64-apple-darwin/release/noquit target/x86_64-apple-darwin/release/noquit
 cp assets/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
@@ -22,8 +28,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <key>CFBundleExecutable</key><string>noquit</string>
     <key>CFBundleIconFile</key><string>AppIcon</string>
     <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleVersion</key><string>0.2.0</string>
-    <key>CFBundleShortVersionString</key><string>0.2.0</string>
+    <key>CFBundleVersion</key><string>$VERSION</string>
+    <key>CFBundleShortVersionString</key><string>$VERSION</string>
     <key>LSMinimumSystemVersion</key><string>11.0</string>
     <key>LSUIElement</key><true/>
     <key>NSAppSleepDisabled</key><true/>
@@ -49,4 +55,11 @@ if [ "$1" = "install" ]; then
     open /Applications/NoQuit.app
     echo "Installed /Applications/NoQuit.app and launched it"
     echo "On first launch, enable NoQuit in System Settings → Privacy & Security → Accessibility"
+fi
+
+if [ "$1" = "zip" ]; then
+    ZIP="target/NoQuit-$VERSION.zip"
+    rm -f "$ZIP"
+    ditto -c -k --keepParent "$APP" "$ZIP"
+    echo "Zipped $ZIP"
 fi
